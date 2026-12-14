@@ -1,0 +1,14 @@
+{
+  "name": "rdo-apaika",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Reportes Diarios de Obra — OS 153667, Apaika A, Bloque 31 (EP PETROECUADOR)",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/generar-config.mjs",
+    "dev": "node scripts/generar-config.mjs && npx --yes serve dist",
+    "reglas:emulador": "firebase emulators:start --only firestore,auth",
+    "reglas:deploy": "firebase deploy --only firestore:rules,firestore:indexes"
+  },
+  "engines": { "node": ">=18" }
+}

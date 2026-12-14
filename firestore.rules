@@ -1,0 +1,40 @@
+rules_version = '2';
+// Reglas de seguridad — RDO APAIKA (OS 153667)
+// - Solo clientes autenticados (sesión anónima de la app) acceden a los datos.
+// - Se valida la forma mínima de cada RDO al crear/editar.
+// - Todo lo que no esté explícitamente permitido queda denegado.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function autenticado() {
+      return request.auth != null;
+    }
+
+    function rdoValido(d) {
+      return d.keys().hasAll(['area', 'fecha', 'bloque', 'contrato', 'plataforma', 'actividades', 'personal', 'equipos'])
+        && d.area in ['Civil', 'Mecánica', 'Eléctrica', 'I&C', 'Logística']
+        && d.fecha is string && d.fecha.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && d.contrato == '153667'
+        && d.bloque == '31'
+        && d.plataforma is string && d.plataforma.size() <= 60
+        && d.actividades is list && d.actividades.size() <= 100
+        && d.personal is list && d.personal.size() <= 200
+        && d.equipos is list && d.equipos.size() <= 200;
+    }
+
+    match /rdos/{rdoId} {
+      allow read: if autenticado();
+      allow create: if autenticado() && rdoValido(request.resource.data)
+        && request.resource.data.codigo is string
+        && request.resource.data.creadoEn == request.time;
+      allow update: if autenticado() && rdoValido(request.resource.data)
+        && request.resource.data.codigo == resource.data.codigo
+        && request.resource.data.creadoEn == resource.data.creadoEn;
+      allow delete: if autenticado();
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

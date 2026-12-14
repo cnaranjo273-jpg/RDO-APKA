@@ -1,0 +1,16 @@
+# Credenciales y configuración local
+.env
+.env.local
+.env.*.local
+js/firebase-config.js
+*serviceAccount*.json
+
+# Build
+dist/
+node_modules/
+.vercel
+.firebase/
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+.DS_Store
