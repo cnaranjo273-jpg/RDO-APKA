@@ -7,7 +7,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="assets/icon-192.png">
 <link rel="apple-touch-icon" href="assets/icon-apple-touch.png">
-<meta name="theme-color" content="#1B2027">
+<meta name="theme-color" content="#0F3D39">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="RDO APAIKA">
@@ -18,12 +18,14 @@
   <!-- ===================== PANTALLA DE ACCESO (PIN) ===================== -->
   <div id="pinScreen" class="pin-screen">
     <div class="pin-card">
+      <svg class="logo-mark lg" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#1B6B61"/><path d="M32 12 L50 50 H42 L32 28 L22 50 H14 Z" fill="#fff"/><rect x="24" y="38" width="16" height="4" rx="1" fill="#fff"/><circle cx="32" cy="12" r="5" fill="#D2622A"/></svg>
       <div class="brand-mark">OS 153667 · Bloque 31</div>
-      <h1>RDO APAIKA</h1>
+      <h1>RDO <em>APAIKA</em></h1>
       <p class="sub">Ingresa el PIN de acceso para continuar</p>
       <input id="pinInput" class="pin-input" type="password" inputmode="numeric" maxlength="6" placeholder="••••">
       <div id="pinError" class="pin-error"></div>
       <button id="pinSubmit" class="btn btn-primary btn-block">Ingresar</button>
+      <div class="pin-foot">Plataforma Apaika A · Reportes Diarios de Obra</div>
     </div>
   </div>
 
@@ -32,8 +34,11 @@
 
     <header class="app-header">
       <div class="brand">
-        <strong>RDO APAIKA</strong>
-        <span>Reportes Diarios de Obra</span>
+        <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#1B6B61"/><path d="M32 12 L50 50 H42 L32 28 L22 50 H14 Z" fill="#fff"/><rect x="24" y="38" width="16" height="4" rx="1" fill="#fff"/><circle cx="32" cy="12" r="5" fill="#D2622A"/></svg>
+        <div class="brand-text">
+          <strong>RDO <em>APAIKA</em></strong>
+          <span>OS 153667 · Bloque 31</span>
+        </div>
       </div>
       <nav class="view-switch">
         <button id="navNuevo" class="active" data-view="viewNuevo">Nuevo RDO</button>
@@ -47,11 +52,11 @@
       <section id="viewNuevo" class="view active">
 
         <div class="area-tabs" id="areaTabs">
-          <button class="area-tab active" data-area="Civil">Civil</button>
-          <button class="area-tab" data-area="Mecánica">Mecánica</button>
-          <button class="area-tab" data-area="Eléctrica">Eléctrica</button>
-          <button class="area-tab" data-area="I&C">I&amp;C</button>
-          <button class="area-tab" data-area="Logística">Logística</button>
+          <button class="area-tab active" data-area="Civil"><span class="area-ico">🏗️</span>Civil</button>
+          <button class="area-tab" data-area="Mecánica"><span class="area-ico">🔧</span>Mecánica</button>
+          <button class="area-tab" data-area="Eléctrica"><span class="area-ico">⚡</span>Eléctrica</button>
+          <button class="area-tab" data-area="I&C"><span class="area-ico">🎛️</span>I&amp;C</button>
+          <button class="area-tab" data-area="Logística"><span class="area-ico">🚚</span>Logística</button>
         </div>
 
         <form id="rdoForm">
